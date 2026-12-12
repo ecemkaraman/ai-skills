@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import statistics
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
@@ -54,12 +55,29 @@ def _usage(raw: dict[str, Any]) -> dict[str, int]:
             "read": raw.get("cache_read_input_tokens") or 0, "output": raw.get("output_tokens") or 0}
 
 
+_SKIP_PROGRAMS = {"cd", "export", "set", "source", "mkdir", "echo", "#"}
+_OPERATORS = {"&&", "||", ";", "|", "&", "\n"}
+
+
 def _program(command: str) -> str:
     """Name of the first real program in a shell command, never its arguments."""
-    for part in re.split(r"&&|\|\||;|\n", command):
-        words = [w for w in part.split() if not re.match(r"^\w+=", w)]
-        if words and words[0] not in {"cd", "export", "set", "source", "mkdir", "echo", "#"}:
-            return program_name(words)
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        return "other"
+    words: list[str] = []
+    for token in [*tokens, ";"]:
+        if token and set(token) <= set("&|;"):
+            if words and words[0] not in _SKIP_PROGRAMS:
+                return program_name(words)
+            words = []
+        elif token and not words and re.match(r"^\w+=", token):
+            continue
+        else:
+            words.append(token)
     return "other"
 
 

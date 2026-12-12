@@ -167,3 +167,14 @@ def test_hook_programs_never_expose_inline_values(setup, capsys, command, progra
     assert result["config"]["hooks"][0]["program"] == program
     assert "hunter2" not in stored and SECRET not in stored
     assert json.loads(stored)["plan"]["root"] == str(setup.root.resolve())
+
+
+def test_scrub_redacts_suffixed_secret_names():
+    assert "abcd1234efgh5678" not in scrub("AWS_SECRET_ACCESS_KEY=abcd1234efgh5678ijkl")
+    assert "abcdef123456789" not in scrub("SECRET_KEY: abcdef123456789xyz")
+
+
+def test_program_is_quote_aware():
+    from tokens import _program
+    assert _program('echo "a && b" ; pytest -q') == "pytest"
+    assert _program('echo "unterminated') == "other"

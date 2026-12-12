@@ -178,7 +178,7 @@ def build(root: Path, paths: Optional[list[Path]] = None, days: int = 14) -> dic
             block = re.sub(r"\s+", " ", block).strip()
             if len(block) >= 120:
                 paragraphs[block].add(label(path))
-    duplicates = [{"files": sorted(files), "starts": scrub(block[:80]), "est_tokens": estimate_tokens(len(block))}
+    duplicates = [{"files": sorted(files), "starts": scrub(block)[:80], "est_tokens": estimate_tokens(len(block))}
                   for block, files in paragraphs.items() if len(files) > 1]
 
     memory_dir = user / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(root)) / "memory"

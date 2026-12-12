@@ -44,7 +44,8 @@ _SECRETS: list[tuple[str, re.Pattern[str]]] = [
     ("bearer token", re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/-]{16,}=*")),
     ("URL credentials", re.compile(r"(?<=://)[^/\s:@]+:[^/\s@]+(?=@)")),
     ("assigned secret", re.compile(
-        r"(?i)(?:api[_-]?key|token|secret|password|passwd|authorization)[\"']?\s*[=:]\s*[\"']?"
+        r"(?i)(?:api[_-]?key|access[_-]?key|private[_-]?key|token|secret|password|passwd|passphrase|authorization)"
+        r"[\w-]*[\"']?\s*[=:]\s*[\"']?"
         r"(?!\$)(?=[^\s\"']*\d)[^\s\"',}]{12,}")),
 ]
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b")

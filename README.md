@@ -10,6 +10,7 @@ From [AI with Ecem](https://aiwithecem.com): researching, building, testing and 
 | Skill | What it does |
 |---|---|
 | [ai-system-audit](skills/ai-system-audit) | Maps your Claude setup on one page and flags what's broken, stale or conflicting |
+| [workspace-detox](skills/workspace-detox) | Audits a Claude Code workspace for stale instructions, unused skills, token waste and risky config, with an HTML report and history. Read-only until you approve a fix |
 | [daily-digest](skills/daily-digest) | A tabbed morning brief on what changed in AI, markets, policy and the world in the last 24 hours |
 | [video-transcriber](skills/video-transcriber) | Turns Reels, TikToks and Shorts into a searchable swipe file of full transcripts, locally |
 | [slack-inbox](skills/slack-inbox) | Clears Slack capture channels into one grouped markdown inbox |
